@@ -51,7 +51,6 @@ buildscript {
 
 import baritone.gradle.fabric.CreateVolderYarn
 import baritone.gradle.task.CreateDistTask
-import baritone.gradle.task.ProguardTask
 import net.minecraftforge.gradle.userdev.tasks.RenameJarInPlace
 import org.apache.tools.ant.taskdefs.condition.Os
 
@@ -296,12 +295,7 @@ if (getProject().hasProperty("baritone.fabric_build")) {
         rename { 'client.jar' }
     }
 
-    task proguard(type: ProguardTask, dependsOn: copyMcJar) {
-        url 'https://downloads.sourceforge.net/project/proguard/proguard/6.0/proguard6.0.3.zip'
-        extract 'proguard6.0.3/lib/proguard.jar'
-    }
-
-    task createDist(type: CreateDistTask, dependsOn: proguard)
+    task createDist(type: CreateDistTask)
 
 } else {
     task copyMcJar(type: Copy) {
@@ -326,13 +320,7 @@ if (getProject().hasProperty("baritone.fabric_build")) {
         createSrgMc.setMappings(extractSrg.getOutput())
     }
 
-
-    task proguard(type: ProguardTask, dependsOn: createSrgMc) { // TODO: dont need to create srg mc if doing notch build
-        url 'https://downloads.sourceforge.net/project/proguard/proguard/6.0/proguard6.0.3.zip'
-        extract 'proguard6.0.3/lib/proguard.jar'
-    }
-
-    task createDist(type: CreateDistTask, dependsOn: proguard)
+    task createDist(type: CreateDistTask)
 
 }
 build.finalizedBy(createDist)

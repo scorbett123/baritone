@@ -54,9 +54,15 @@ public class CreateDistTask extends BaritoneGradleTask {
 
         // Copy build jars to dist/
         // TODO: dont copy files that dont exist
-        Files.copy(this.artifactApiPath, api, REPLACE_EXISTING);
-        Files.copy(this.artifactStandalonePath, standalone, REPLACE_EXISTING);
-        Files.copy(this.artifactUnoptimizedPath, unoptimized, REPLACE_EXISTING);
+        if (Files.exists(this.artifactApiPath)) {
+            Files.copy(this.artifactApiPath, api, REPLACE_EXISTING);
+        }
+        if (Files.exists(this.artifactStandalonePath)) {
+            Files.copy(this.artifactStandalonePath, standalone, REPLACE_EXISTING);
+        }
+        if (Files.exists(this.artifactUnoptimizedPath)) {
+            Files.copy(this.artifactUnoptimizedPath, unoptimized, REPLACE_EXISTING);
+        }
 
         // Calculate all checksums and format them like "shasum"
         List<String> shasum = getAllDistJars().stream()
