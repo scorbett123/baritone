@@ -50,7 +50,6 @@ buildscript {
 
 
 import baritone.gradle.fabric.CreateVolderYarn
-import baritone.gradle.task.CreateDistTask
 import net.minecraftforge.gradle.userdev.tasks.RenameJarInPlace
 import org.apache.tools.ant.taskdefs.condition.Os
 
@@ -295,8 +294,6 @@ if (getProject().hasProperty("baritone.fabric_build")) {
         rename { 'client.jar' }
     }
 
-    task createDist(type: CreateDistTask)
-
 } else {
     task copyMcJar(type: Copy) {
         def mcJar = { getClientJar() }
@@ -320,7 +317,4 @@ if (getProject().hasProperty("baritone.fabric_build")) {
         createSrgMc.setMappings(extractSrg.getOutput())
     }
 
-    task createDist(type: CreateDistTask)
-
 }
-build.finalizedBy(createDist)
