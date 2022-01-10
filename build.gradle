@@ -79,6 +79,11 @@ repositories {
         name = "ldtteam"
         url = "https://maven.parchmentmc.net/"
     }
+    
+    maven { 
+        name = "architectury"
+        url = "https://maven.architectury.dev/"
+    }
     mavenCentral()
 }
 
