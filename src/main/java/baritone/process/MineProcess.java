@@ -30,6 +30,7 @@ import baritone.pathing.movement.CalculationContext;
 import baritone.pathing.movement.MovementHelper;
 import baritone.utils.BaritoneProcessHelper;
 import baritone.utils.BlockStateInterface;
+import baritone.utils.pathing.BetterWorldBorder;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockAir;
 import net.minecraft.block.BlockFalling;
@@ -402,6 +403,8 @@ public final class MineProcess extends BaritoneProcessHelper implements IMinePro
             }
             return false;
         });
+
+        BetterWorldBorder border = new BetterWorldBorder(ctx.world.getWorldBorder());
         List<BlockPos> locs = locs2
                 .stream()
                 .distinct()
@@ -411,6 +414,8 @@ public final class MineProcess extends BaritoneProcessHelper implements IMinePro
 
                 // remove any that are implausible to mine (encased in bedrock, or touching lava)
                 .filter(pos -> MineProcess.plausibleToBreak(ctx, pos))
+
+                .filter(pos -> border.canPlaceAt(pos.getX(), pos.getZ()))
 
                 .filter(pos -> {
                     if (Baritone.settings().allowOnlyExposedOres.value) {
