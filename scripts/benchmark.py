@@ -18,10 +18,22 @@ import time
 import urllib.request
 import os
 from pathlib import Path
+import sys
 
-proc = sp.run(["./build"], shell=True)
 
-javaLocationProcess = sp.run(['where', 'java'], stdout=sp.PIPE)
+if 'win' in sys.platform:
+    proc = sp.run(["build"], shell=True)
+
+    javaLocationProcess = sp.run(['where', 'java'], stdout=sp.PIPE)
+elif 'linux' in sys.platform:
+    sp.run(["chmod", "+x", "build"])
+    proc = sp.run(["./build"], shell=True)
+
+    javaLocationProcess = sp.run(['which', 'java'], stdout=sp.PIPE)
+else:
+    print("Unsupported OS")
+    exit(-1)
+
 javaLocation = javaLocationProcess.stdout.decode("utf-8").split("\n")[0].strip().replace("\\", "/")
 currentPath = os.getcwd().replace('\\', '/')
 with open("HeadlessMC/config.properties", "w") as f:
