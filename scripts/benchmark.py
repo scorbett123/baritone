@@ -19,7 +19,7 @@ import urllib.request
 import os
 from pathlib import Path
 
-proc = sp.run(["build"], shell=True)
+proc = sp.run(["./build"], shell=True)
 
 javaLocationProcess = sp.run(['where', 'java'], stdout=sp.PIPE)
 javaLocation = javaLocationProcess.stdout.decode("utf-8").split("\n")[0].strip().replace("\\", "/")
