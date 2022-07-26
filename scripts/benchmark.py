@@ -43,9 +43,6 @@ with open("HeadlessMC/config.properties", "w") as f:
 if os.path.exists("mc/libraries/com/baritone/1.12/standalone.jar"):
     os.remove("mc/libraries/com/baritone/1.12/standalone.jar")
 
-proc = sp.Popen(["java", "-jar", "hmc.jar"], stdout=sp.PIPE, stdin=sp.PIPE)  # hmc.jar is a custom version which can be found on my github as the usual version of HeadlessMc requires an MC account
-time.sleep(1)
-
 f = open(r'mc/versions/baritone/baritone.json', 'r')    # pass an appropriate path of the required file
 lines = f.readlines()
 lines[27] = f'"url": "file:/{currentPath}/../dist/baritone-standalone-1.2.15.jar" \n'    # n is the line number you want to edit; subtract 1 as indexing of list starts from 0
@@ -56,6 +53,8 @@ f.writelines(lines)
 # do the remaining operations on the file
 f.close()
 
+proc = sp.Popen(["java", "-jar", "hmc.jar"], stdout=sp.PIPE, stdin=sp.PIPE)  # hmc.jar is a custom version which can be found on my github as the usual version of HeadlessMc requires an MC account
+time.sleep(1)
 
 proc.stdin.write("launch baritone -lwjgl -paulscode \n".encode("utf-8"))
 proc.stdin.flush()
