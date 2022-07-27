@@ -39,6 +39,7 @@ buildscript {
 
 
 import baritone.gradle.task.CreateDistTask
+import baritone.gradle.task.ProguardTask
 
 apply plugin: 'java'
 apply plugin: 'maven'
@@ -136,7 +137,12 @@ jar {
     }
 }
 
-task createDist(type: CreateDistTask)
+task proguard(type: ProguardTask) {
+    url 'https://downloads.sourceforge.net/project/proguard/proguard/6.0/proguard6.0.3.zip'
+    extract 'proguard6.0.3/lib/proguard.jar'
+}
+
+task createDist(type: CreateDistTask, dependsOn: proguard)
 
 build.finalizedBy(createDist)
 
