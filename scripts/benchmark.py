@@ -45,7 +45,7 @@ if os.path.exists("mc/libraries/com/baritone/1.12/standalone.jar"):
 
 f = open(r'mc/versions/baritone/baritone.json', 'r')    # pass an appropriate path of the required file
 lines = f.readlines()
-lines[27] = f'"url": "file://{currentPath}/../dist/baritone-standalone-1.2.15.jar" \n'    # n is the line number you want to edit; subtract 1 as indexing of list starts from 0
+lines[27] = f'"url": "file://{currentPath}/../dist/baritone-unoptimised-1.2.15.jar" \n'    # n is the line number you want to edit; subtract 1 as indexing of list starts from 0
 f.close()   # close the file and reopen in write mode to enable writing to file; you can also open in append mode and use "seek", but you will have some unwanted old data if the new data is shorter in length.
 
 f = open(r'mc/versions/baritone/baritone.json', 'w')
